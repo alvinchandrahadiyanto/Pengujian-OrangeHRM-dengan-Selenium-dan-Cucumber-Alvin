@@ -1,9 +1,11 @@
 package com.tugasSeleniumCucumber.pages.pim;
 
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
+import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
@@ -19,6 +21,12 @@ public class PimPage {
 
     @FindBy(xpath = "//*[@id=\"app\"]/div[1]/div[2]/div[2]/div/div[1]/div[2]/form/div[1]/div/div[5]/div/div[2]/div/div/input")
     private WebElement supervisorName;
+
+    WebElement selectElementJobTitle = driver.findElement(By.xpath("//div[@class='oxd-select-text oxd-select-text--focus']//div[@class='oxd-select-text-input'][normalize-space()='-- Select --']"));
+    Select jobTitle = new Select(selectElementJobTitle);
+
+    WebElement selectElementEmployeeStatus = driver.findElement(By.xpath("//div[@class='oxd-select-text oxd-select-text--focus']//div[@class='oxd-select-text-input'][normalize-space()='-- Select --']"));
+    Select employeeStatus = new Select(selectElementEmployeeStatus);
 
     private WebDriverWait wait;
 
